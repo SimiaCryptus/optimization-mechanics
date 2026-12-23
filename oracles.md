@@ -173,10 +173,12 @@ the quadratic path already measured rather than storing a history.
 - **State**: `(prev_params, prev_grad, alpha, count)` — all `O(n)` or scalar.
 - **Direction**: `-α · ∇f`, where `α` is the BB1 step from the last secant.
 - **Update**:
+
   ```
   s = x_new − x ;  y = ∇f_new − ∇f
   α = ⟨s, s⟩ / ⟨s, y⟩          (retained if ⟨s, y⟩ ≤ ε; clipped to [ε, α_max])
   ```
+
 - **Config**: `SecantOracle(alpha0=1.0, alpha_max=1e3)`.
 - **Notes**: Zero matrix storage. Excellent as the second member of a
   `Fallback([LBFGSOracle(...), SecantOracle()])`: it is dormant while the
@@ -196,9 +198,11 @@ problem over a window of recent residuals to extrapolate a better iterate.
   residuals) and the corresponding iterates, plus a window size `m`.
 - **Direction**: form the residual matrix over the window and solve the
   constrained least-squares problem
+
   ```
   min_θ ‖ Σ θᵢ Fᵢ ‖²   s.t.   Σ θᵢ = 1
   ```
+
   then return the mixed direction `-Σ θᵢ ∇f(xᵢ)` (optionally damped by a
   mixing parameter `β`) as the `t = 1` endpoint.
 - **Config**: `AndersonOracle(window=10, beta=1.0, reg=1e-8)`, where `reg`
